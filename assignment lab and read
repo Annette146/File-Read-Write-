@@ -1,0 +1,31 @@
+# file_read_write.py
+
+try:
+    with open("input.txt", "r") as infile:
+        content = infile.read()
+
+    # Modify the content (e.g., make everything uppercase)
+    modified_content = content.upper()
+
+    with open("output.txt", "w") as outfile:
+        outfile.write(modified_content)
+
+    print("File has been read and modified content written to 'output.txt'.")
+
+except FileNotFoundError:
+    print("Error: 'input.txt' not found. Please make sure the file exists.")
+# error_handling_lab.py
+filename = input("Enter the filename you want to open: ")
+
+try:
+    with open(filename, "r") as file:
+        content = file.read()
+        print("File content:\n")
+        print(content)
+
+except FileNotFoundError:
+    print(f"Error: The file '{filename}' was not found.")
+except PermissionError:
+    print(f"Error: You don’t have permission to read '{filename}'.")
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")
